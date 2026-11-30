@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Revolución Rusa (1905-1922): actividades</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --accent:#8a1c1c; --bg:#f7f4ee; --card:#fff; --line:#d9d2c3; --ok:#2c6e3a; --bad:#9b2d20; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { background:var(--ink); color:#fff; padding:20px 24px; }
+  header h1 { margin:0; font-size:1.35rem; }
+  header p { margin:4px 0 0; opacity:.8; font-size:.95rem; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; padding:12px 16px; background:#ece6d8; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  nav button { border:1px solid var(--line); background:#fff; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:.92rem; color:var(--ink); }
+  nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:880px; margin:0 auto; padding:20px 16px 60px; }
+  section.act { display:none; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
+  section.act.show { display:block; }
+  h2 { margin:0 0 6px; font-size:1.2rem; color:var(--accent); }
+  h3 { margin:22px 0 6px; font-size:1.02rem; }
+  .lead { color:var(--muted); margin:0 0 14px; }
+  label.q { display:block; font-weight:600; margin:18px 0 6px; }
+  textarea, input[type=text] { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fffdf9; }
+  textarea { min-height:80px; resize:vertical; }
+  .save-row { display:flex; gap:10px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+  button.primary { background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:8px; cursor:pointer; font-size:.95rem; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); padding:10px 14px; border-radius:8px; cursor:pointer; font-size:.95rem; }
+  .status { color:var(--ok); font-size:.9rem; }
+  .box { background:#fbf9f4; border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin:12px 0; }
+  .hint { font-size:.85rem; color:var(--muted); }
+  .imgs { display:grid; gap:18px; margin:14px 0; }
+  .imgs figure { margin:0; background:#fbf9f4; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .imgs img { width:100%; border-radius:6px; display:block; }
+  .imgs figcaption { font-size:.9rem; color:var(--ink); margin:8px 0 4px; font-weight:600; }
+  .evimgs { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:14px 0; }
+  .evimgs figure { margin:0; background:#fbf9f4; border:1px solid var(--line); border-radius:10px; padding:8px; }
+  .evimgs img { width:100%; border-radius:6px; display:block; }
+  .evimgs figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  .tl { list-style:none; padding:0; margin:12px 0; }
+  .tl li { display:flex; align-items:center; gap:10px; background:#fbf9f4; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:6px 0; }
+  .tl li span.t { flex:1; }
+  .tl li button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:3px 9px; cursor:pointer; }
+  .fb { margin-top:8px; font-size:.95rem; }
+  .fb.ok { color:var(--ok); }
+  .fb.bad { color:var(--bad); }
+  .text-block { background:#fbf9f4; border-left:4px solid var(--accent); padding:14px 16px; border-radius:6px; }
+  .text-block p { margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.92rem; }
+  th, td { border:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; }
+  th { background:#ece6d8; }
+  td textarea { min-height:60px; font-size:.9rem; padding:6px; }
+  td input { width:100%; }
+  .match { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  .match .col { display:flex; flex-direction:column; gap:8px; }
+  .match button { text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; cursor:pointer; font:inherit; color:var(--ink); }
+  .match button.sel { border-color:var(--accent); background:#fbeeee; }
+  .match button.done { border-color:var(--ok); background:#eaf5ec; cursor:default; }
+  .match button.bad { border-color:var(--bad); }
+  @media (max-width:600px){ .match { grid-template-columns:1fr; } }
+  a.vid { display:inline-block; margin:8px 0; background:var(--accent); color:#fff; padding:10px 14px; border-radius:8px; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>La Revolución Rusa (1905-1922)</h1>
+  <p>Cinco actividades · Historia Universal · CGS-110 · Sección 1 · Tus respuestas se guardan en este navegador</p>
+</header>
+
+<nav id="nav">
+  <button data-tab="a1" class="active">1. La sociedad rusa</button>
+  <button data-tab="a2">2. Video</button>
+  <button data-tab="a3">3. Investigación</button>
+  <button data-tab="a4">4. Vida después</button>
+  <button data-tab="a5">5. Línea de tiempo</button>
+</nav>
+
+<main>
+
+<!-- ACTIVIDAD 1 -->
+<section class="act show" id="a1">
+  <h2>1. Palabras clave de la sociedad rusa antes de 1917</h2>
+  <p class="lead">Une cada palabra con su significado. Primero toca una palabra y luego su definición. Cuando termines, revisa tus parejas.</p>
+  <div class="match">
+    <div class="col" id="colP"></div>
+    <div class="col" id="colD"></div>
+  </div>
+  <div class="save-row"><button class="ghost" id="checkM">Revisar parejas</button><button class="ghost" id="resetM">Empezar de nuevo</button></div>
+  <div class="fb" id="fbM"></div>
+
+  <label class="q" for="a1q1">¿Qué palabra te costó más y por qué?</label>
+  <textarea id="a1q1" data-key="a1q1"></textarea>
+
+  <label class="q" for="a1q2">¿Cuál de estas palabras explica mejor por qué la población pedía cambios? Argumenta.</label>
+  <textarea id="a1q2" data-key="a1q2"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a1">Guardar respuestas</button><span class="status" id="st-a1"></span></div>
+</section>
+
+<!-- ACTIVIDAD 2 -->
+<section class="act" id="a2">
+  <h2>2. Video: las causas de la revolución</h2>
+  <p class="lead">Mira los <strong>primeros 3 minutos</strong> del video (de 0:00 a 3:00) y responde.</p>
+  <a class="vid" href="https://www.youtube.com/watch?v=-mnRwShLmXc" target="_blank" rel="noopener">Abrir el video (ver de 0:00 a 3:00)</a>
+  <p class="hint">Se abre en una pestaña nueva. Solo debes ver los primeros 3 minutos.</p>
+
+  <label class="q" for="a2q1">1. ¿Qué dos factores presenta el video como causas principales de la revolución?</label>
+  <textarea id="a2q1" data-key="a2q1"></textarea>
+
+  <label class="q" for="a2q2">2. ¿Qué diferencia hay entre una causa de largo plazo y una de corto plazo? Da un ejemplo de cada una a partir del video.</label>
+  <textarea id="a2q2" data-key="a2q2"></textarea>
+
+  <label class="q" for="a2q3">3. ¿Qué relación observas entre lo que viste en la actividad 1 (la sociedad rusa) y las causas del video?</label>
+  <textarea id="a2q3" data-key="a2q3"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a2">Guardar respuestas</button><span class="status" id="st-a2"></span></div>
+</section>
+
+<!-- ACTIVIDAD 3 -->
+<section class="act" id="a3">
+  <h2>3. Investigación: cinco acontecimientos de la revolución</h2>
+  <p class="lead">Observa cada imagen y busca en internet información sobre ese acontecimiento. Completa el cuadro con al menos cuatro datos por acontecimiento y anota la fuente que consultaste (enlace).</p>
+
+  <div class="evimgs">
+    <figure><img src="ev1.jpg" alt="Domingo Sangriento"><figcaption>1. Domingo Sangriento</figcaption></figure>
+    <figure><img src="ev2.jpg" alt="Revolución de Febrero"><figcaption>2. Revolución de Febrero</figcaption></figure>
+    <figure><img src="ev3.jpg" alt="Jornadas de Julio"><figcaption>3. Jornadas de Julio</figcaption></figure>
+    <figure><img src="ev4.jpg" alt="Toma del Palacio de Invierno"><figcaption>4. Toma del Palacio de Invierno</figcaption></figure>
+    <figure><img src="ev5.jpg" alt="Guerra civil rusa"><figcaption>5. Guerra civil rusa</figcaption></figure>
+  </div>
+
+  <h3>Paso 1: describe cada imagen</h3>
+  <p class="hint">Antes del cuadro, escribe qué muestra cada imagen: quién aparece, qué hacen y qué se ve en el escenario.</p>
+  <div class="evdesc">
+    <label class="q" for="a3d1">1. Domingo Sangriento</label><textarea id="a3d1" data-key="a3d1"></textarea>
+    <label class="q" for="a3d2">2. Revolución de Febrero</label><textarea id="a3d2" data-key="a3d2"></textarea>
+    <label class="q" for="a3d3">3. Jornadas de Julio</label><textarea id="a3d3" data-key="a3d3"></textarea>
+    <label class="q" for="a3d4">4. Toma del Palacio de Invierno</label><textarea id="a3d4" data-key="a3d4"></textarea>
+    <label class="q" for="a3d5">5. Guerra civil rusa</label><textarea id="a3d5" data-key="a3d5"></textarea>
+  </div>
+
+  <h3>Paso 2: completa el cuadro</h3>
+  <table>
+    <tr><th>Acontecimiento</th><th>Fecha en que ocurrió</th><th>Cómo ocurrió</th><th>Protagonistas</th><th>Resultado</th><th>Fuente (enlace)</th></tr>
+    <tr><td>1. Domingo Sangriento</td><td><input type="text" data-key="a3e1f"></td><td><textarea data-key="a3e1c"></textarea></td><td><textarea data-key="a3e1p"></textarea></td><td><textarea data-key="a3e1r"></textarea></td><td><input type="text" data-key="a3e1u"></td></tr>
+    <tr><td>2. Revolución de Febrero</td><td><input type="text" data-key="a3e2f"></td><td><textarea data-key="a3e2c"></textarea></td><td><textarea data-key="a3e2p"></textarea></td><td><textarea data-key="a3e2r"></textarea></td><td><input type="text" data-key="a3e2u"></td></tr>
+    <tr><td>3. Jornadas de Julio</td><td><input type="text" data-key="a3e3f"></td><td><textarea data-key="a3e3c"></textarea></td><td><textarea data-key="a3e3p"></textarea></td><td><textarea data-key="a3e3r"></textarea></td><td><input type="text" data-key="a3e3u"></td></tr>
+    <tr><td>4. Toma del Palacio de Invierno</td><td><input type="text" data-key="a3e4f"></td><td><textarea data-key="a3e4c"></textarea></td><td><textarea data-key="a3e4p"></textarea></td><td><textarea data-key="a3e4r"></textarea></td><td><input type="text" data-key="a3e4u"></td></tr>
+    <tr><td>5. Guerra civil rusa</td><td><input type="text" data-key="a3e5f"></td><td><textarea data-key="a3e5c"></textarea></td><td><textarea data-key="a3e5p"></textarea></td><td><textarea data-key="a3e5r"></textarea></td><td><input type="text" data-key="a3e5u"></td></tr>
+  </table>
+  <p class="hint">Consejo: busca en fuentes de historia (universidades, bibliotecas, enciclopedias académicas). Si una fuente no da una fecha exacta, escribe el rango que encuentres.</p>
+
+  <label class="q" for="a3q1">¿Qué acontecimiento de la lista consideras más decisivo para el resultado final de la revolución? Justifica con datos de tu cuadro.</label>
+  <textarea id="a3q1" data-key="a3q1"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a3">Guardar respuestas</button><span class="status" id="st-a3"></span></div>
+</section>
+
+<!-- ACTIVIDAD 4 -->
+<section class="act" id="a4">
+  <h2>4. Análisis de texto: la vida de la gente después del triunfo</h2>
+  <p class="lead">Lee el texto con atención. Después completa la tabla con cuatro palabras clave y responde las preguntas.</p>
+  <div class="text-block">
+    <p>Cuando los bolcheviques consolidaron el poder, muchas familias esperaban una vida más justa. Sin embargo, el nuevo régimen empezó en medio de la guerra civil, y la vida diaria estuvo marcada por la escasez. En 1921 y 1922, una gran hambruna golpeó sobre todo la región del Volga, y millones de personas murieron de hambre o de enfermedades asociadas.</p>
+    <p>En las ciudades, muchas fábricas trabajaban a medias o cerraban por falta de materias primas y de combustible. Numerosos obreros regresaron a sus pueblos de origen, donde al menos podían cultivar algo para vivir. El trabajo se organizó bajo el control de comités del partido y de los sindicatos, y las decisiones sobre salarios y horarios dependían de las autoridades.</p>
+    <p>La vivienda también cambió. El Estado requisó casas de familias ricas y las dividió para alojar a varias familias a la vez. Era común compartir una sola cocina y un solo baño con vecinos desconocidos, lo que generaba tensiones pero también obligaba a convivir con personas de otros orígenes sociales.</p>
+    <p>En cambio, algunas transformaciones tuvieron efectos duraderos. La Iglesia dejó de tener un papel oficial en el Estado, y el matrimonio civil y el divorcio se hicieron más sencillos. Las campañas de alfabetización buscaban que millones de adultos aprendieran a leer, y las mujeres ganaron acceso a empleos y a estudios que antes les estaban vedados.</p>
+    <p>Pero la vigilancia también creció. La policía política podía arrestar a cualquiera acusado de conspirar contra el gobierno, y la prensa publicaba solo lo que las autoridades aprobaban. Con la Nueva Política Económica mejoró algo el abastecimiento, pero el miedo a hablar y la desigualdad seguían presentes en la vida cotidiana.</p>
+  </div>
+  <p class="hint">Texto elaborado por el docente para esta actividad; no es una cita textual de fuentes.</p>
+
+  <h3>Palabras clave</h3>
+  <table>
+    <tr><th>Palabra clave</th><th>Qué significa en tus palabras</th><th>Cómo aparece en el texto</th></tr>
+    <tr><td>Hambruna</td><td><input type="text" data-key="a4w1a"></td><td><input type="text" data-key="a4w1b"></td></tr>
+    <tr><td>Alfabetización</td><td><input type="text" data-key="a4w2a"></td><td><input type="text" data-key="a4w2b"></td></tr>
+    <tr><td>Vivienda compartida</td><td><input type="text" data-key="a4w3a"></td><td><input type="text" data-key="a4w3b"></td></tr>
+    <tr><td>Policía política</td><td><input type="text" data-key="a4w4a"></td><td><input type="text" data-key="a4w4b"></td></tr>
+  </table>
+
+  <label class="q" for="a4q1">1. Según el texto, ¿qué cambios trajo la revolución para las mujeres y para la educación?</label>
+  <textarea id="a4q1" data-key="a4q1"></textarea>
+
+  <label class="q" for="a4q2">2. ¿Qué contrastes encuentras entre las promesas de la revolución y la vida cotidiana que describe el texto?</label>
+  <textarea id="a4q2" data-key="a4q2"></textarea>
+
+  <label class="q" for="a4q3">3. Reflexión: ¿para qué grupo fue más difícil la vida después del triunfo? Argumenta con dos ejemplos del texto.</label>
+  <textarea id="a4q3" data-key="a4q3"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a4">Guardar respuestas</button><span class="status" id="st-a4"></span></div>
+</section>
+
+<!-- ACTIVIDAD 5 -->
+<section class="act" id="a5">
+  <h2>5. Línea de tiempo: ordena los hechos</h2>
+  <p class="lead">Coloca los siete hechos en orden usando las flechas. No hay fechas, así que usa lo que has visto en las actividades anteriores.</p>
+  <ul class="tl" id="tl"></ul>
+  <div class="save-row"><button class="ghost" id="checkTl">Revisar orden</button><button class="ghost" id="shuffleTl">Mezclar de nuevo</button></div>
+  <div class="fb" id="fbTl"></div>
+
+  <label class="q" for="a5q1">¿Qué hecho de esta lista crees que fue el punto de no retorno para el antiguo régimen? Explica por qué.</label>
+  <textarea id="a5q1" data-key="a5q1"></textarea>
+
+  <label class="q" for="a5q2">¿Qué hecho de la lista tuvo consecuencias más largas para la vida de la gente? Argumenta.</label>
+  <textarea id="a5q2" data-key="a5q2"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a5">Guardar respuestas</button><span class="status" id="st-a5"></span></div>
+</section>
+
+</main>
+
+<script>
+/* CONFIGURACIÓN: ENDPOINT vacío = solo se guarda en este navegador. */
+const ENDPOINT = "";
+const KEY = "rusia_respuestas_v4";
+
+/* ---- Guardado ---- */
+function leer() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function escribir(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+function recoger(actId) {
+  const datos = leer();
+  document.querySelectorAll("#" + actId + " [data-key]").forEach(el => { datos[el.dataset.key] = el.value; });
+  return datos;
+}
+function cargar() {
+  const datos = leer();
+  document.querySelectorAll("[data-key]").forEach(el => { if (datos[el.dataset.key] !== undefined) el.value = datos[el.dataset.key]; });
+}
+async function guardar(actId) {
+  const datos = recoger(actId);
+  escribir(datos);
+  let estado = "Guardado en este navegador.";
+  if (ENDPOINT) {
+    try {
+      await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ actividad: actId, fecha: new Date().toISOString(), respuestas: datos }) });
+      estado = "Enviado al docente y guardado en este navegador.";
+    } catch (e) { estado = "No se pudo enviar. Quedó guardado en este navegador."; }
+  }
+  document.getElementById("st-" + actId).textContent = estado;
+}
+document.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", () => guardar(b.dataset.save)));
+document.querySelectorAll("[data-key]").forEach(el => el.addEventListener("change", () => escribir(recoger(el.closest("section").id))));
+
+/* ---- Actividad 5: línea de tiempo (sin fechas) ---- */
+const EVENTOS = [
+  { txt: "Domingo Sangriento", ord: 1 },
+  { txt: "Revolución de febrero", ord: 2 },
+  { txt: "Revolución de octubre", ord: 3 },
+  { txt: "Tratado de Brest-Litovsk", ord: 4 },
+  { txt: "Guerra civil rusa", ord: 5 },
+  { txt: "Nueva Política Económica (NEP)", ord: 6 },
+  { txt: "Creación de la URSS", ord: 7 }
+];
+let orden = [];
+function mezclar() { orden = EVENTOS.slice().sort(() => Math.random() - 0.5); pintarTl(); document.getElementById("fbTl").textContent = ""; }
+function pintarTl() {
+  const ul = document.getElementById("tl");
+  ul.innerHTML = "";
+  orden.forEach((ev, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="t">' + ev.txt + '</span>';
+    const up = document.createElement("button"); up.textContent = "↑"; up.addEventListener("click", () => mover(i, -1));
+    const down = document.createElement("button"); down.textContent = "↓"; down.addEventListener("click", () => mover(i, 1));
+    li.appendChild(up); li.appendChild(down);
+    ul.appendChild(li);
+  });
+}
+function mover(i, d) {
+  const j = i + d;
+  if (j < 0 || j >= orden.length) return;
+  [orden[i], orden[j]] = [orden[j], orden[i]];
+  pintarTl();
+}
+document.getElementById("checkTl").addEventListener("click", () => {
+  const ok = orden.every((ev, i) => ev.ord === i + 1);
+  const fb = document.getElementById("fbTl");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.textContent = ok ? "Orden correcto." : "Todavía no está en orden. Revisa el contexto de cada hecho y vuelve a intentarlo.";
+});
+document.getElementById("shuffleTl").addEventListener("click", mezclar);
+
+/* ---- Actividad 1: emparejamiento ---- */
+const PAREJAS = [
+  { p: "Servidumbre", d: "Condición de campesinos atados a la tierra de un señor, con obligaciones de trabajo y sin libertad para dejarla; se abolió en 1861." },
+  { p: "Mir", d: "Comunidad campesina que organizaba el uso de la tierra y repartía parcelas entre sus familias." },
+  { p: "Autocracia", d: "Sistema en el que el zar concentraba el poder político, sin control efectivo de un parlamento." },
+  { p: "Nobleza", d: "Grupo de propietarios de tierras y de cargos del Estado, con privilegios hereditarios." },
+  { p: "Proletariado", d: "Trabajadores urbanos que vivían de su salario en fábricas y talleres." },
+  { p: "Ortodoxia", d: "Iglesia cristiana oficial del Imperio ruso, muy ligada al Estado." }
+];
+let parejasHechas = {};
+let palabraSel = null;
+function pintarMatch() {
+  const colP = document.getElementById("colP");
+  const colD = document.getElementById("colD");
+  colP.innerHTML = ""; colD.innerHTML = "";
+  PAREJAS.forEach((par, i) => {
+    const b = document.createElement("button");
+    b.textContent = par.p;
+    if (parejasHechas[i] !== undefined) b.classList.add("done");
+    else if (palabraSel === i) b.classList.add("sel");
+    b.addEventListener("click", () => { if (parejasHechas[i] === undefined) { palabraSel = palabraSel === i ? null : i; pintarMatch(); } });
+    colP.appendChild(b);
+  });
+  ordenD.forEach((idx) => {
+    const par = PAREJAS[idx];
+    const b = document.createElement("button");
+    b.textContent = par.d;
+    const hecha = Object.keys(parejasHechas).find(k => parejasHechas[k] === idx);
+    if (hecha !== undefined) b.classList.add("done");
+    b.addEventListener("click", () => {
+      if (hecha !== undefined || palabraSel === null) return;
+      parejasHechas[palabraSel] = idx;
+      palabraSel = null;
+      pintarMatch();
+    });
+    colD.appendChild(b);
+  });
+}
+let ordenD = [];
+function mezclarD() { ordenD = PAREJAS.map((_, i) => i).sort(() => Math.random() - 0.5); }
+document.getElementById("checkM").addEventListener("click", () => {
+  const fb = document.getElementById("fbM");
+  const total = PAREJAS.length;
+  const pendientes = total - Object.keys(parejasHechas).length;
+  if (pendientes > 0) { fb.className = "fb bad"; fb.textContent = "Faltan " + pendientes + " parejas por unir."; return; }
+  const aciertos = PAREJAS.filter((_, i) => parejasHechas[i] === i).length;
+  fb.className = "fb " + (aciertos === total ? "ok" : "bad");
+  fb.textContent = aciertos === total ? "Todas las parejas son correctas." : "Aciertos: " + aciertos + " de " + total + ". Revisa las que no coinciden.";
+});
+document.getElementById("resetM").addEventListener("click", () => { parejasHechas = {}; palabraSel = null; mezclarD(); document.getElementById("fbM").textContent = ""; pintarMatch(); });
+
+/* ---- Navegación ---- */
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll("section.act").forEach(s => s.classList.remove("show"));
+  b.classList.add("active");
+  document.getElementById(b.dataset.tab).classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
+
+cargar();
+mezclar();
+mezclarD();
+pintarMatch();
+</script>
+</body>
+</html>
