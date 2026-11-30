@@ -68,8 +68,8 @@
 </header>
 
 <nav id="nav">
-  <button data-tab="a1" class="active">1. La sociedad rusa</button>
-  <button data-tab="a2">2. Video</button>
+  <button data-tab="a2" class="active">1. Video</button>
+  <button data-tab="a1">2. Actores</button>
   <button data-tab="a3">3. Investigación</button>
   <button data-tab="a4">4. Vida después</button>
   <button data-tab="a5">5. Línea de tiempo</button>
@@ -77,29 +77,9 @@
 
 <main>
 
-<!-- ACTIVIDAD 1 -->
-<section class="act show" id="a1">
-  <h2>1. Palabras clave de la sociedad rusa antes de 1917</h2>
-  <p class="lead">Une cada palabra con su significado. Primero toca una palabra y luego su definición. Cuando termines, revisa tus parejas.</p>
-  <div class="match">
-    <div class="col" id="colP"></div>
-    <div class="col" id="colD"></div>
-  </div>
-  <div class="save-row"><button class="ghost" id="checkM">Revisar parejas</button><button class="ghost" id="resetM">Empezar de nuevo</button></div>
-  <div class="fb" id="fbM"></div>
-
-  <label class="q" for="a1q1">¿Qué palabra te costó más y por qué?</label>
-  <textarea id="a1q1" data-key="a1q1"></textarea>
-
-  <label class="q" for="a1q2">¿Cuál de estas palabras explica mejor por qué la población pedía cambios? Argumenta.</label>
-  <textarea id="a1q2" data-key="a1q2"></textarea>
-
-  <div class="save-row"><button class="primary" data-save="a1">Guardar respuestas</button><span class="status" id="st-a1"></span></div>
-</section>
-
 <!-- ACTIVIDAD 2 -->
-<section class="act" id="a2">
-  <h2>2. Video: las causas de la revolución</h2>
+<section class="act show" id="a2">
+  <h2>1. Video: las causas de la revolución</h2>
   <p class="lead">Mira los <strong>primeros 3 minutos</strong> del video (de 0:00 a 3:00) y responde.</p>
   <a class="vid" href="https://www.youtube.com/watch?v=-mnRwShLmXc" target="_blank" rel="noopener">Abrir el video (ver de 0:00 a 3:00)</a>
   <p class="hint">Se abre en una pestaña nueva. Solo debes ver los primeros 3 minutos.</p>
@@ -114,6 +94,26 @@
   <textarea id="a2q3" data-key="a2q3"></textarea>
 
   <div class="save-row"><button class="primary" data-save="a2">Guardar respuestas</button><span class="status" id="st-a2"></span></div>
+</section>
+
+<!-- ACTIVIDAD ACTORES -->
+<section class="act" id="a1">
+  <h2>2. Actores de la revolución</h2>
+  <p class="lead">Une cada actor con su descripción. Primero toca un actor y luego la descripción que le corresponde. Cuando termines, revisa tus parejas.</p>
+  <div class="match">
+    <div class="col" id="colP"></div>
+    <div class="col" id="colD"></div>
+  </div>
+  <div class="save-row"><button class="ghost" id="checkM">Revisar parejas</button><button class="ghost" id="resetM">Empezar de nuevo</button></div>
+  <div class="fb" id="fbM"></div>
+
+  <label class="q" for="a1q1">¿Qué actor tuvo más poder real en 1917? Argumenta con dos ideas de las actividades anteriores.</label>
+  <textarea id="a1q1" data-key="a1q1"></textarea>
+
+  <label class="q" for="a1q2">¿Qué diferencia encuentras entre el papel del campesinado y el de los proletarios en la revolución?</label>
+  <textarea id="a1q2" data-key="a1q2"></textarea>
+
+  <div class="save-row"><button class="primary" data-save="a1">Guardar respuestas</button><span class="status" id="st-a1"></span></div>
 </section>
 
 <!-- ACTIVIDAD 3 -->
@@ -212,7 +212,7 @@
 <script>
 /* CONFIGURACIÓN: ENDPOINT vacío = solo se guarda en este navegador. */
 const ENDPOINT = "";
-const KEY = "rusia_respuestas_v4";
+const KEY = "rusia_respuestas_v5";
 
 /* ---- Guardado ---- */
 function leer() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -282,12 +282,13 @@ document.getElementById("shuffleTl").addEventListener("click", mezclar);
 
 /* ---- Actividad 1: emparejamiento ---- */
 const PAREJAS = [
-  { p: "Servidumbre", d: "Condición de campesinos atados a la tierra de un señor, con obligaciones de trabajo y sin libertad para dejarla; se abolió en 1861." },
-  { p: "Mir", d: "Comunidad campesina que organizaba el uso de la tierra y repartía parcelas entre sus familias." },
-  { p: "Autocracia", d: "Sistema en el que el zar concentraba el poder político, sin control efectivo de un parlamento." },
-  { p: "Nobleza", d: "Grupo de propietarios de tierras y de cargos del Estado, con privilegios hereditarios." },
-  { p: "Proletariado", d: "Trabajadores urbanos que vivían de su salario en fábricas y talleres." },
-  { p: "Ortodoxia", d: "Iglesia cristiana oficial del Imperio ruso, muy ligada al Estado." }
+  { p: "Zar", d: "Monarca absoluto del Imperio ruso hasta la revolución de 1917." },
+  { p: "Campesinado", d: "La mayoría de la población, que vivía de la agricultura y de la tierra." },
+  { p: "Proletarios", d: "Obreros urbanos que vivían de su salario en fábricas y talleres." },
+  { p: "Bolcheviques", d: "Partido liderado por Lenin que tomó el poder en octubre de 1917." },
+  { p: "Mencheviques", d: "Sector socialdemócrata más moderado, que defendía una alianza amplia y un cambio gradual." },
+  { p: "Ejército Rojo", d: "Fuerza militar creada por el gobierno bolchevique durante la guerra civil." },
+  { p: "Soviet", d: "Consejo de obreros y soldados que surgió en 1917 y compartió el poder con el gobierno provisional." }
 ];
 let parejasHechas = {};
 let palabraSel = null;
